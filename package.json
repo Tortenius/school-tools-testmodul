@@ -1,0 +1,11 @@
+{
+  "name": "school-tools-testmodul",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Externes School-Tools-Modul: Stoppuhr & Countdown",
+  "type": "module",
+  "scripts": {
+    "pack": "node scripts/pack.mjs",
+    "hash": "node scripts/pack.mjs --hash-only"
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stoppuhr & Countdown</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-countdown" aria-selected="true">Countdown</button>
+        <button type="button" role="tab" id="tab-stopwatch" aria-selected="false">Stoppuhr</button>
+      </div>
+
+      <p class="display" id="display" role="timer" aria-live="off">05:00</p>
+
+      <div class="presets" id="presets">
+        <button type="button" data-minutes="1">1 min</button>
+        <button type="button" data-minutes="3">3 min</button>
+        <button type="button" data-minutes="5">5 min</button>
+        <button type="button" data-minutes="10">10 min</button>
+        <button type="button" data-minutes="15">15 min</button>
+        <label class="custom">
+          <span>Eigene Zeit</span>
+          <input type="number" id="minutes" min="1" max="180" step="1" value="5" />
+          <span>min</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary" id="start">Start</button>
+        <button type="button" id="reset">Zurücksetzen</button>
+        <button type="button" id="lap" hidden>Runde</button>
+        <label class="sound"><input type="checkbox" id="sound" checked /> Signalton</label>
+      </div>
+
+      <ol class="laps" id="laps" hidden></ol>
+      <p class="hint" id="info">Verbinde mit School-Tools …</p>
+    </main>
+    <!-- Klassische Skripte (kein type="module"): der iFrame hat eine eigene, leere Herkunft. -->
+    <script src="host.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

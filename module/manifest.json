@@ -1,0 +1,11 @@
+{
+  "id": "stoppuhr",
+  "name": "Stoppuhr & Countdown",
+  "description": "Große Stoppuhr und Countdown für den Unterricht, mit Hinweis und Signalton am Ende.",
+  "icon": "file",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "minAppVersion": "0.1.0",
+  "permissions": [{ "key": "stoppuhr.use", "label": "Stoppuhr verwenden" }],
+  "hostCapabilities": ["toast", "storage"]
+}

@@ -1,0 +1,109 @@
+/* Farben kommen vom Hauptprogramm (--st-*); Werte nach dem Komma sind Ersatz. */
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  padding: 1rem;
+  color: var(--st-text, #1d2330);
+  background: var(--st-surface, #fff);
+}
+main {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  color: var(--st-text, #1d2330);
+  background: var(--st-bg, #f5f6f8);
+  border: 1px solid var(--st-border, #dde1e7);
+  border-radius: var(--st-radius, 0.5rem);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--st-accent, #2f6fb3);
+  outline-offset: 2px;
+}
+button.primary {
+  min-width: 8rem;
+  color: var(--st-on-accent, #fff);
+  background: var(--st-accent, #2f6fb3);
+  border-color: transparent;
+}
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+.tabs [aria-selected='true'] {
+  color: var(--st-on-accent, #fff);
+  background: var(--st-accent, #2f6fb3);
+  border-color: transparent;
+}
+.display {
+  margin: 0;
+  font-size: clamp(4rem, 18vw, 10rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.display.warn {
+  color: var(--st-accent, #2f6fb3);
+}
+.display.done {
+  color: var(--st-danger, #b3261e);
+  animation: blink 1s steps(2, start) 6;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .display.done {
+    animation: none;
+  }
+}
+.presets,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.presets[hidden] {
+  display: none;
+}
+.custom,
+.sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.custom input {
+  width: 4.5rem;
+  padding: 0.35rem 0.5rem;
+  color: inherit;
+  background: var(--st-bg, #f5f6f8);
+  border: 1px solid var(--st-border, #dde1e7);
+  border-radius: var(--st-radius, 0.5rem);
+}
+.laps {
+  margin: 0;
+  padding-left: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.hint {
+  color: var(--st-muted, #5b6474);
+  font-size: 0.85rem;
+}
